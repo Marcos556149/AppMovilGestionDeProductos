@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lo que está arriba, es la declaración estándar de XML, le dice a cualquier lector de este
+archivo que el mismo está codificado en UTF-8, lo cual permite tildes, caracteres
+especiales, etc. -->
+
+<!-- Es la etiqueta raíz de todo el archivo POM. Los atributos dentro de xmlns, xmlns:xsi, xsi:schemaLocation
+  son enlaces a los servidores de Maven que contienen las reglas y el esquema oficial de cómo
+   se debe estructurar un archivo pom.xml. Gracias a esto, si escribo por ejemplo una etiqueta
+   que no existe, el editor la marcará en rojo gracias a estas reglas -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+	<!-- Define la versión del POM que estoy utilizando. Actualmente, la versión 4.0.0 es el estándar
+	absoluto de Maven para declarar proyectos-->
+	<modelVersion>4.0.0</modelVersion>
+
+	<!-- El siguiente bloque <parent> permite la herencia en Maven. En este caso
+	este proyecto está heredando de un proyecto padre llamado spring-boot-starter-parent.
+	Al heredar de este proyecto, mi proyecto de spring boot recibe automáticamente por ejemplo
+	Gestión de versiones: El padre sabe exactamente qué versiones de Hibernate, Jackson, Lombok, JUnit, etc..,
+	son compatibles entre sí para mi version de spring boot(en este caso la 4.1.0). Gracias a esto, cuando declaro
+	las dependencias dentro de <dependencies>, no necesito escribir la etiqueta de <version> ya que el padre
+	se encarga de asignarle la versión compatible automáticamente para evitar conflictos-->
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.1.0</version>
+
+		<!-- <relativePath/> le dice a Maven que no busque este proyecto padre en mis
+		carpetas locales, sino que lo descargue directamente desde el repositorio central de Maven
+		en internet-->
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+
+	<!-- Es el identificador de mi organización, grupo o empresa. Por convención,
+	se utiliza el dominio de internet al revés (ej. si mi web es miempresa.com, el groupId sería com.miempresa) -->
+	<groupId>com.example</groupId>
+
+	<!-- Es el nombre específico de mi proyecto o microservicio. Cuando compile el proyecto, el archivo
+	 final .jar llevará este nombre-->
+	<artifactId>AppMovilGestionDeProductos</artifactId>
+
+	<!-- 0.0.1 indica que estoy en una etapa inicial de desarrollo. SNAPSHOT significa "Versión en desarrollo".
+	Le dice a Maven que este proyecto aún está recibiendo cambios constantes y no es una
+	versión final ("Release") para producción-->
+	<version>0.0.1-SNAPSHOT</version>
+	<name/>
+	<description/>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+	<properties>
+		<java.version>17</java.version>
+		<mapstruct.version>1.6.3</mapstruct.version>
+	</properties>
+
+	<!-- A continuación vienen las librerías que usaremos en el proyecto-->
+	<dependencies>
+		<!-- Spring Data JPA sirve para facilitar el uso de Hibernate con JPA -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+
+		<!-- Para agregar seguridad al backend -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+
+		<!-- Es la dependencia Spring Web, la cual agrega anotaciones que
+		nos permiten crear endpoints y exponer nuestro backend hacia afuera,
+		incluyendo anotaciones como @RestController, @GetMapping, etc.
+		También viene con un servidor Apache Tomcat embebido para que directamente
+		levantemos nuestro backend sin tener que configurar un servidor a mano.
+		Inluye la librería Jackson para traducir objetos a JSON y viceversa -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+
+		<!-- DevTools sirve para que al hacer un cambio en el código se recargue el servidor
+		automáticamente, pero de forma rápida -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- Lombok sirve para que escribamos menos código gracias a anotaciones
+		como @Getter, @Setter, @ToString, etc. -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- Inluye herramientas para testear los repositorios sin tocar la bd real -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Es la dependencia de pruebas de seguridad, me ayuda a probar mis endpoints
+		protegidos sin tener que autenticarme de verdad en cada test -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Esta dependencia sirve para testear los controladores(endpoints) de forma muy rápida
+		sin tener que levantar todo el servidor, usando anotaciones como @MockBean, @WebMvcTest, etc. -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<!-- Driver JDBC de PostgreSQL.
+		Permite que Java se comunique con una base de datos PostgreSQL. Sin esta
+		dependencia, Spring Data JPA y Hibernate no pueden establecer la conexión
+		con la base de datos. -->
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+		</dependency>
+
+		<!-- MapStruct genera automáticamente el código de implementación de los
+		mappers definidos mediante la anotación @Mapper. -->
+		<dependency>
+			<groupId>org.mapstruct</groupId>
+			<artifactId>mapstruct</artifactId>
+			<version>${mapstruct.version}</version>
+		</dependency>
+
+		<!-- Integra Flyway con Spring Boot. Al iniciar la aplicación,
+		Spring Boot detecta automáticamente los scripts de migración
+		ubicados en src/main/resources/db/migration y los ejecuta
+		en el orden correspondiente. -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-flyway</artifactId>
+		</dependency>
+
+		<!-- Agrega a Flyway el soporte específico para PostgreSQL,
+		permitiéndole ejecutar migraciones sobre este motor de base
+		de datos. -->
+		<dependency>
+			<groupId>org.flywaydb</groupId>
+			<artifactId>flyway-database-postgresql</artifactId>
+		</dependency>
+
+		<!-- Dependencia para validaciones como @NotBlank, @NotNull, @Size, etc. -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>com.auth0</groupId>
+			<artifactId>java-jwt</artifactId>
+			<version>4.6.0</version>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+
+			<!-- Independientemente de la configuración interior, este plugin
+			sirve para dos cosas fundamentales: 1- Crear el .jar final con todas las librerías externas
+			(como Spring Web, Spring Security, Spring Data JPA, etc) y el servidor Tomcat
+			embebido. Gracias a esto, la app es autoejecutable, y 2: Nos permite correr la app, es decir
+			 levantar el backend desde la terminal con el comando mvn spring-boot:run-->
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<excludes>
+						<!-- Lombok solo trabaja en tiempo de compilación, creando por ejemplo
+						gracias a @Getter los métodos get() y metiéndolos en los archivos .class, una vez
+						hecho esto, su trabajo a terminado por completo, por lo tanto no tiene sentido
+						incluir a lombok en el empaquetado final de la app, por eso se excluye -->
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<executions>
+
+					<!-- Le dice a maven que ejecute esto durante la compilación del proyecto principal:
+					 en caso de que se encuentre con anotaciones de lombok como por
+					 ejemplo @Getter, @Setter, @ToString, etc, lombok las procesará.
+					 Si no pusiéramos esto, maven no sabría qué hacer con esas anotaciones. -->
+					<execution>
+						<id>default-compile</id>
+						<phase>compile</phase>
+						<goals>
+							<goal>compile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<!-- Lombok -->
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+
+								<!-- Procesador de MapStruct -->
+								<path>
+									<groupId>org.mapstruct</groupId>
+									<artifactId>mapstruct-processor</artifactId>
+									<version>${mapstruct.version}</version>
+								</path>
+
+								<!-- Compatibilidad entre Lombok y MapStruct -->
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok-mapstruct-binding</artifactId>
+									<version>0.2.0</version>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+
+					<!-- Le dice a maven que ejecute esto durante la compilación de los test:
+					 en caso de que se encuentre con anotaciones de lombok como por
+					 ejemplo @Getter, @Setter, @ToString, etc, lombok las procesará.
+					 Si no pusiéramos esto, maven no sabría qué hacer con esas anotaciones. -->
+					<execution>
+						<id>default-testCompile</id>
+						<phase>test-compile</phase>
+						<goals>
+							<goal>testCompile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<!-- Lombok -->
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+
+								<!-- Procesador de MapStruct -->
+								<path>
+									<groupId>org.mapstruct</groupId>
+									<artifactId>mapstruct-processor</artifactId>
+									<version>${mapstruct.version}</version>
+								</path>
+
+								<!-- Compatibilidad entre Lombok y MapStruct -->
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok-mapstruct-binding</artifactId>
+									<version>0.2.0</version>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
